@@ -770,8 +770,8 @@ function act(a){if(state!=='run'||pausado)return;
  const antesLane=lane;if(a==='left')lane=Math.max(0,lane-1);if(a==='right')lane=Math.min(2,lane+1);if(lane!==antesLane){deLane=antesLane;trocaT=time}
  if(jet>0&&(a==='up'||a==='down'))return;
  if(a==='up'&&jumpY>chaoY+.05)puloGuardado=time;
- if(a==='up'&&jumpY<=chaoY+.05){vy=(bota>0?11.8:9)*(ev.lua?1.25:1);rollT=-1;som.pulo();burst(hero.position.x,.15,0,o_white,5)}
- if(a==='down'){puloGuardado=-9;if(jumpY>chaoY+.05)vy=-12;if(rollT<0)rollT=0}}
+ if(a==='up'&&jumpY<=chaoY+.05){vy=(bota>0?13.7:10.45)*(ev.lua?1.25:1);rollT=-1;som.pulo();burst(hero.position.x,.15,0,o_white,5)}
+ if(a==='down'){puloGuardado=-9;if(jumpY>chaoY+.05)vy=-16;if(rollT<0)rollT=0}}
 $('jogar').onclick=()=>{$('jogar').blur();start('normal')};
 $('nocoin').onclick=()=>{$('nocoin').blur();start('nocoin')};
 $('mapas').onclick=()=>{if(state==='over')studio();abrirMapas()};
@@ -1365,13 +1365,13 @@ function frame(){
  const run=state==='run',menu=state==='menu';
  /* suaviza cada articulação */
  const S=(n,v,r=run?38:20)=>cur[n]=cur[n]===undefined?v:cur[n]+(v-cur[n])*(1-Math.exp(-r*dt));
- if(run){speed=Math.min(36,speed+dt*(modo==='nocoin'?.6:.55));tempo+=dt;dist+=speed*dt;phase+=dt*(8.5+speed*.22);
+ if(run){speed=Math.min(36,speed+dt*(modo==='nocoin'?.6:.55));tempo+=dt;dist+=speed*dt;phase+=dt*(11.5+speed*.27);
   [faixas,portais,objetos].forEach(l=>l.forEach(m=>{m.o.position.z+=speed*dt;if(m.o.position.z>10)m.o.position.z-=m.len}));
   rodarExtras(dt);if(correndoVivo())rodarVivo();rodarManobra(dt);rodarNovo(dt);rodarPasse(dt);if(!chefe)next-=speed*dt;if(next<=0){next=Math.max(15,speed*.85);row(-90,next/2)}
-  hero.position.x+=(LX[lane]-hero.position.x)*(1-Math.exp(-28*dt));
+  hero.position.x+=(LX[lane]-hero.position.x)*(1-Math.exp(-32*dt));
   jet=Math.max(0,jet-dt);ima=Math.max(0,ima-dt);bota=Math.max(0,bota-dt);inv=Math.max(0,inv-dt);
   if(jet>0){jumpY+=(4.4-jumpY)*(1-Math.exp(-6*dt));vy=0;inv=1.6}
-  else{avanco=speed*dt;chaoY=apoio();avanco=0;if(vy>0||jumpY>chaoY+.02){vy-=23*dt;jumpY=Math.max(jumpY+vy*dt,chaoY);if(vy<=0&&jumpY<=chaoY){jumpY=chaoY;vy=0;land=.2;burst(hero.position.x,chaoY+.1,0,o_white,7);if(time-puloGuardado<.2){puloGuardado=-9;act('up')}}}else{jumpY=chaoY;vy=0}}
+  else{avanco=speed*dt;chaoY=apoio();avanco=0;if(vy>0||jumpY>chaoY+.02){vy-=31*dt;jumpY=Math.max(jumpY+vy*dt,chaoY);if(vy<=0&&jumpY<=chaoY){jumpY=chaoY;vy=0;land=.2;burst(hero.position.x,chaoY+.1,0,o_white,7);if(time-puloGuardado<.2){puloGuardado=-9;act('up')}}}else{jumpY=chaoY;vy=0}}
   obs.forEach(o=>{const antes=o.g.position.z;o.g.position.z+=(speed+(o.extra||0))*dt;if(o.type==='barril')o.g.rotation.x+=dt*(chefeI===2?0:9);const frente=o.rampa?0:.3;
    if(state==='run'&&antes<o.half+frente&&o.g.position.z>-o.half-.3&&Math.abs(hero.position.x-LX[o.lane])<1.1){
     if(!imortal&&inv<=0&&jet<=0&&moto<=0&&(o.type==='block'&&jumpY<TOPO-1.3||(o.type==='low'&&jumpY<.65)||(o.type==='high'&&rollT<0)||(o.type==='barril'&&jumpY<.65)))over()}
@@ -1409,7 +1409,7 @@ function frame(){
  const comemora=menu&&time-festa<1.6&&festa>0,dança=menu&&!comemora&&(time%9)>5;
  let ground=0;
  legs.forEach((l,i)=>{const p=phase+i*Math.PI;let hh=0,k=.08,z=.06;
-  if(run){const c=Math.max(0,Math.cos(p));hh=-.95*Math.sin(p)-.12;k=.2+1.75*Math.pow(c,1.2);z=0;
+  if(run){const c=Math.max(0,Math.cos(p));hh=-1.1*Math.sin(p)-.14;k=.2+2*Math.pow(c,1.2);z=.06*Math.sin(p);
    if(air){const sobe=vy>0;hh=sobe?(i?-1.45:.15):(i?-.8:-.45);k=sobe?(i?1.9:.7):.55}
    if(roll){hh=-2;k=2.25}}
   else if(menu){if(dança){k=.18+.3*Math.max(0,Math.sin(time*7+i*Math.PI));hh=-k*.5}if(comemora){hh=-.35;k=.75;z=.2}}
@@ -1419,32 +1419,32 @@ function frame(){
   l.an.rotation.x=run&&(air||roll)?S('a'+i,.3):run?-(hh+k)*.45+.2*Math.sin(p):-(hh+k);
   ground=Math.max(ground,.48*Math.cos(hh)+.48*Math.cos(hh+k))});
  arms.forEach((a,i)=>{const p=phase+i*Math.PI;let x=Math.sin(time*2.4+i)*.06,z=.22,e=-.3;
-  if(run){x=1.2*Math.sin(p);e=-1.35+.45*Math.sin(p);z=.16;
+  if(run){x=1.55*Math.sin(p);e=-1.1+.75*Math.sin(p-.7);z=.26+.2*Math.abs(Math.cos(p));
    if(air){x=vy>0?(i?.6:-2.9):-.7;z=vy>0?.35:1.35;e=-.45}if(roll){x=-1;e=-1.5;z=.25}}
   else if(menu){if(comemora){x=0;z=2.6;e=-.3+Math.sin(time*14)*.3}
    else if(dança){z=1.2+Math.sin(time*7+i*Math.PI)*.7;e=-1.4;x=-.3}
    else if(i===1&&(time%9)<2.5){z=2.35;e=-.3+Math.sin(time*9)*.5}}
   else{z=1.4;x=-.5;e=-.6}
   if(jet>0){x=-.3;z=1.1;e=-.5}
-  a.sh.rotation.set(S('ax'+i,x),0,a.s*S('az'+i,z));a.el.rotation.x=S('ae'+i,e);a.wr.rotation.x=run?.25*Math.sin(p-1):0});
- spine.rotation.set(S('sp',roll?.75:run?(air?.1:.3):.03),S('tw',run&&!roll?.2*Math.sin(phase):dança?.3*Math.sin(time*3.5):0),S('lad',dança?.12*Math.sin(time*7):0));
- chest.rotation.set(S('ch',roll?.45:run?.02*Math.sin(phase*2):Math.sin(time*2.4)*.025),cur.tw*.6,0);
+  a.sh.rotation.set(S('ax'+i,x),0,a.s*S('az'+i,z));a.el.rotation.x=S('ae'+i,e);a.wr.rotation.x=run?.55*Math.sin(p-1.3):0});
+ spine.rotation.set(S('sp',roll?.75:run?(air?.1:.3):.03),S('tw',run&&!roll?.34*Math.sin(phase):dança?.3*Math.sin(time*3.5):0),S('lad',dança?.12*Math.sin(time*7):0));
+ chest.rotation.set(S('ch',roll?.45:run?.07*Math.sin(phase*2):Math.sin(time*2.4)*.025),cur.tw*.6,0);
  hips.rotation.y=-cur.tw*.7;neck.rotation.x=S('nk',roll?.45:run?-.18:0);
- head.rotation.set(run?.05*Math.sin(phase*2+1):0,menu?Math.sin(time*.8)*.22:-cur.tw*.8,dança?.14*Math.sin(time*7):0);
+ head.rotation.set(run?.11*Math.sin(phase*2+1):0,menu?Math.sin(time*.8)*.22:-cur.tw*.8,dança?.14*Math.sin(time*7):run?.07*Math.sin(phase+.6):0);
  tail.forEach((t,i)=>t.rotation.x=(run?.12:-.4)+Math.sin(time*(run?17:3)-i*1.1)*(run?.28:.08));
  pano.rotation.x=run?.55+.12*Math.sin(time*16):.1;pano.position.z=run?-.44:-.27;
  const piscada=(time%3.4)<.12?.15:bate?.3:1.35;eyes.forEach(e=>e.scale.y=piscada);
 
  const hipY=ground+.2,base=menu?.16:0;let tuck=0,giro=0;
- if(roll){rollT+=dt/.62;const p=Math.min(1,rollT);tuck=Math.sin(Math.PI*p);giro=p*p*(3-2*p)*Math.PI*2;if(rollT>=1){rollT=-1;tuck=giro=0}}
- const quica=run&&!air&&!roll?Math.abs(Math.cos(phase))*.14:comemora?Math.abs(Math.sin(time*9))*.35:dança?Math.abs(Math.sin(time*7))*.05:0;
+ if(roll){rollT+=dt/.48;const p=Math.min(1,rollT);tuck=Math.sin(Math.PI*p);giro=p*p*(3-2*p)*Math.PI*2;if(rollT>=1){rollT=-1;tuck=giro=0}}
+ const quica=run&&!air&&!roll?Math.abs(Math.cos(phase))*.21:comemora?Math.abs(Math.sin(time*9))*.35:dança?Math.abs(Math.sin(time*7))*.05:0;
  pivot.position.y=base/.85+quica+(hipY+.35)*(1-tuck)+.95*tuck;body.position.set(0,-.35+.05*tuck,-.35*tuck);pivot.rotation.x=giro;
  /* amassa e estica */
- land=Math.max(0,land-dt);const sq=S('sq',land>0?1-.2*Math.sin(Math.PI*land/.2):air?1+Math.min(.12,Math.abs(vy)*.012):1,30);
+ land=Math.max(0,land-dt);const sq=S('sq',land>0?1-.2*Math.sin(Math.PI*land/.2):air?1+Math.min(.17,Math.abs(vy)*.016):1,30);
  hero.scale.set(.85/Math.sqrt(sq),.85*sq,.85/Math.sqrt(sq));
  const desvio=run?hero.position.x-LX[lane]:0;
- const ry=menu?turn:Math.PI+desvio*.18;let d=ry-hero.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));hero.rotation.y+=d*Math.min(1,dt*10);
- hero.rotation.z=desvio*.13;hero.position.y=jumpY;
+ const ry=menu?turn:Math.PI+desvio*.32;let d=ry-hero.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));hero.rotation.y+=d*Math.min(1,dt*10);
+ hero.rotation.z=desvio*.24+(run&&!air&&!roll?.045*Math.sin(phase):0);hero.position.y=jumpY;
  if(bate&&!venceu){deadT=Math.min(1,deadT+dt*2.5);pivot.rotation.x=-1.35*deadT;pivot.position.y=pivot.position.y*(1-deadT)+.55*deadT+Math.sin(Math.PI*deadT)*.8;hero.position.z=deadT*1.1}
 
  if(comemora||bate&&venceu)comemorar();visualNovo();visualPasse();
